@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9e8e2">
+<title>Sizga taklif xati, Rayxona</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23f8dce3%22%2F%3E%3Cpath%20fill%3D%22%23a32354%22%20d%3D%22M32%2049%2014%2031C3%2019%2021%208%2032%2021%2043%208%2061%2019%2050%2031Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#442132;background:#f9e8e2}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 14% 12%,#fff9eb,transparent 53%),radial-gradient(ellipse at 90% 93%,#efb8cb,transparent 58%),#f9e8e2}
+main{position:relative;width:min(100%,490px)}
+.card{position:relative;z-index:1;padding:clamp(24px,6vw,42px);border:1px solid #fff9;border-radius:30px;background:#fffaf6;box-shadow:0 28px 70px #6d213321;text-align:center;animation:enter .38s ease both}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.seal{display:grid;place-items:center;margin:0 auto 18px;background:#f8dce3;color:#a72354;border-radius:50%;width:60px;height:60px;font-size:30px}
+.kicker{color:#963359;font-size:.9rem;font-weight:650;margin:0 0 10px}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+p{line-height:1.55;color:#6d4858}
+.actions{display:grid;gap:9px;margin-top:24px;position:relative}
+button{min-height:49px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-weight:650;padding:10px 16px;color:#692b47;transition:transform .26s,background .2s;background:#f8e8ec}
+button:focus-visible{outline:3px solid #9d2456;outline-offset:3px}
+.primary{background:#a32354;color:white;box-shadow:0 7px 18px #a3235430}
+.primary:hover{background:#861941}
+.option-slot{min-height:49px;display:grid;justify-items:center}
+.playful{position:relative;z-index:2;width:calc(100% - 28px);touch-action:manipulation;transition:transform .24s cubic-bezier(.2,.7,.25,1)}
+.playful[hidden]{display:none}
+.playful.reappearing{animation:option-reappear .18s ease-out both}
+@keyframes option-reappear{from{opacity:0}to{opacity:1}}
+.note{margin:10px 0 0;min-height:24px;font-size:.9rem}
+.dots{display:flex;justify-content:center;gap:7px;margin:0 0 20px}
+.dots span{width:18px;height:4px;border-radius:10px;background:#efd2db}
+.dots .filled{background:#a32354}
+.ticket{margin:22px 0 16px;border:1px solid #e8bacb;border-radius:16px;overflow:hidden;text-align:left;background:white}
+.ticket header{padding:14px 18px;background:#f8dce3;color:#762446;font-weight:750}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px 16px;margin:0;padding:16px 18px;border-top:1px dashed #d99ab2}
+dt{color:#74475a}dd{margin:0;text-align:right;font-weight:650}
+.dm{display:block;border-radius:14px;padding:14px 16px;text-decoration:none;font-weight:700}
+.dm:focus-visible,.reply:focus-visible{outline:3px solid #9d2456;outline-offset:3px}
+.reply-label{display:block;margin-bottom:7px;color:#74475a;text-align:left;font-weight:650}
+.reply{display:block;width:100%;min-height:182px;padding:12px;border:1px solid #e8bacb;border-radius:12px;background:#fff;color:#442132;font:inherit;resize:vertical}
+.replay{background:transparent;text-decoration:underline}
+.icon{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.38em;flex:none}
+.seal .icon,.heart .icon{margin:0}
+.heart .icon{display:block;width:1em;height:1em}
+.heart-field{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.heart{position:absolute;bottom:-55px;left:var(--left);font-size:var(--size);color:#b43f6b;opacity:0;animation:float var(--duration) var(--delay) linear infinite}
+@keyframes float{
+  0%{opacity:0;transform:translate(0,0) rotate(-14deg)}
+  14%,80%{opacity:.27}
+  100%{opacity:0;transform:translate(var(--drift),calc(-100vh - 85px)) rotate(24deg)}
+}
+@media (max-width: 600px){
+  body{
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+  main{min-width:0}
+  .card{padding:22px clamp(14px, 5vw, 26px);border-radius:24px;box-shadow:0 16px 38px #6d213320}
+  h1{font-size:clamp(1.75rem, 7.5vw, 2.35rem);line-height:1.12;margin-bottom:12px}
+  .seal{width:52px;height:52px;margin-bottom:14px;font-size:25px}
+  .dots{margin-bottom:15px}
+  .actions{gap:8px;margin-top:16px}
+  button,.dm{min-height:50px}
+  .option-slot{min-height:50px}
+  .playful{width:calc(100% - 24px)}
+  .card > .primary{width:100%;margin-top:5px}
+  .ticket{margin:15px 0 13px}
+  .ticket header,dl{padding:11px 13px}
+  .reply{min-height:205px;font-size:1rem;line-height:1.35}
+  .dm{display:flex;align-items:center;justify-content:center;padding:12px 10px}
+  .replay{margin-top:4px}
+}
+@media (max-width: 600px) and (max-height: 550px){
+  .card{padding-block:16px}
+  .seal{margin-bottom:10px}
+  .actions{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .heart{bottom:var(--left);opacity:.18}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol><symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11s-8-6-8-11a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol><symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol></defs></svg>
+<div class="heart-field" aria-hidden="true">
+<span class="heart" style="--left:4%;--size:23px;--duration:13s;--delay:-6s;--drift:26px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:13%;--size:31px;--duration:17s;--delay:-13s;--drift:-22px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:22%;--size:18px;--duration:12s;--delay:-4s;--drift:21px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:31%;--size:29px;--duration:19s;--delay:-14s;--drift:-32px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:39%;--size:21px;--duration:15s;--delay:-3s;--drift:32px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:47%;--size:16px;--duration:14s;--delay:-10s;--drift:-17px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:55%;--size:28px;--duration:20s;--delay:-15s;--drift:21px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:64%;--size:20px;--duration:16s;--delay:-7s;--drift:30px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:73%;--size:32px;--duration:17s;--delay:-12s;--drift:-22px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:81%;--size:19px;--duration:13s;--delay:-9s;--drift:24px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:90%;--size:26px;--duration:16s;--delay:-5s;--drift:-28px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+<span class="heart" style="--left:96%;--size:21px;--duration:19s;--delay:-15s;--drift:-32px"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-heart"/></svg></span>
+</div>
+<main id="app"></main>
+<script>
+// Taklif tafsilotlarini shu yerda o‘zgartiring.
+const invitation = {
+  recipient: 'Rayxona',
+  sender: 'Muhammadyusuf',
+  instagram: 'begiimovv',
+  place: 'Mondi Cafe',
+  day: 'Dushanba',
+  time: '18:00'
+};
+const steps = [
+  { title: `${invitation.day} kuni vaqting bormi?`, yes: 'Ha, vaqtim bor', no: ['Band bo‘lishim mumkin', 'Hali bilmayman'] },
+  { title: 'Nima bahona qilmoqchisiz?', yes: 'Yo‘q, men roziman', no: ['Mushugim ruxsat bermaydi', 'Choyim hali sovimadi'] },
+  { title: 'Birga qayerga boramiz?', yes: invitation.place, no: ['Yana ishga', 'Uyda qolamiz'] },
+  { title: 'Soat nechida?', yes: invitation.time, no: ['20:00', '22:00'] }
+];
+const app = document.querySelector('#app');
+let page = -1;
+function element(tag, text, className) {
+  const item = document.createElement(tag);
+  if (text) item.textContent = text;
+  if (className) item.className = className;
+  return item;
+}
+function prependIcon(item, name) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const icon = document.createElementNS(namespace, 'svg');
+  icon.setAttribute('class', 'icon');
+  icon.setAttribute('viewBox', '0 0 24 24');
+  icon.setAttribute('fill', 'none');
+  icon.setAttribute('stroke', 'currentColor');
+  icon.setAttribute('stroke-width', '1.7');
+  icon.setAttribute('stroke-linecap', 'round');
+  icon.setAttribute('stroke-linejoin', 'round');
+  icon.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(namespace, 'use');
+  use.setAttribute('href', `#icon-${name}`);
+  icon.append(use);
+  item.prepend(icon);
+  return item;
+}
+function button(label, className, action) {
+  const control = element('button', label, className);
+  control.type = 'button';
+  control.addEventListener('click', action);
+  return control;
+}
+function advance() {
+  page++;
+  render(true);
+}
+function render(focus = false) {
+  const card = element('section', '', 'card');
+  let heading;
+  if (page < 0) {
+    const seal = prependIcon(element('div', '', 'seal'), 'mail');
+    seal.setAttribute('aria-hidden', 'true');
+    heading = element('h1', `Sizga taklif xati, ${invitation.recipient}`);
+    card.append(seal, heading, element('p', 'To‘rtta savolga javob bering. Lekin ehtiyot bo‘ling, ba’zi tugmalar sizga o‘xshab qaysar.'),
+      button('Boshladik', 'primary', advance));
+  } else if (page < steps.length) {
+    const step = steps[page];
+    const dots = element('div', '', 'dots');
+    dots.setAttribute('role', 'img');
+    dots.setAttribute('aria-label', `${steps.length} savoldan ${page + 1}-savol`);
+    steps.forEach((_, index) => dots.append(element('span', '', index <= page ? 'filled' : '')));
+    heading = element('h1', step.title);
+    const actions = element('div', '', 'actions');
+    const note = element('p', '', 'note');
+    note.setAttribute('role', 'status');
+    actions.append(button(step.yes, 'primary', advance));
+    step.no.forEach((label, index) => {
+      let count = 0;
+      let lastDodge = -Infinity;
+      const slot = element('div', '', 'option-slot');
+      const option = element('button', label, 'playful');
+      option.type = 'button';
+      option.tabIndex = -1;
+      option.setAttribute('aria-disabled', 'true');
+      const dodge = () => {
+        const now = performance.now();
+        if (now - lastDodge < 280) return;
+        lastDodge = now;
+        count++;
+        const bounds = card.getBoundingClientRect();
+        const home = slot.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = window.innerHeight;
+        const margin = 12;
+        const roomLeft = bounds.left - margin * 2;
+        const roomRight = viewportWidth - bounds.right - margin * 2;
+        const room = index === 0 ? roomLeft : roomRight;
+        let moved = false;
+
+        if (room >= 148) {
+          const width = Math.min(210, room);
+          const left = index === 0 ? bounds.left - margin - width : bounds.right + margin;
+          option.style.width = width + 'px';
+          const top = bounds.top + bounds.height * (count % 2 ? .34 : .54);
+          option.style.transform = `translate(${left - (home.left + (home.width - width) / 2)}px,${top - home.top}px)`;
+          moved = true;
+        } else {
+          option.style.width = '';
+          const above = bounds.top - margin - option.offsetHeight;
+          const below = bounds.bottom + margin;
+          const fitsAbove = above >= margin;
+          const fitsBelow = below + option.offsetHeight + margin <= viewportHeight;
+          if (fitsAbove || fitsBelow) {
+            const useAbove = fitsAbove && (!fitsBelow || index === 0);
+            const top = useAbove ? above : below;
+            const shift = count % 2 ? -10 : 10;
+            option.style.transform = `translate(${shift}px,${top - home.top}px)`;
+            moved = true;
+          }
+        }
+
+        if (!moved || count % 3 === 0) {
+          option.classList.remove('reappearing');
+          option.hidden = true;
+          note.textContent = 'Tugma yashirinib oldi!';
+          window.setTimeout(() => {
+            if (!moved) option.style.transform = '';
+            option.classList.add('reappearing');
+            option.hidden = false;
+          }, 900);
+        } else {
+          note.textContent = 'Bu tugma qochib qoldi!';
+        }
+      };
+      option.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') dodge();
+      });
+      option.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
+        dodge();
+      });
+      option.addEventListener('click', (event) => event.preventDefault());
+      slot.append(option);
+      actions.append(slot);
+    });
+    card.append(dots, heading, actions, note);
+  } else {
+    heading = prependIcon(element('h1', 'Bu uchrashuv!'), 'heart');
+    const ticket = element('div', '', 'ticket');
+    const details = element('dl');
+    [['calendar', 'Kun', invitation.day], ['clock', 'Vaqt', invitation.time]].forEach(([icon, label, value]) => {
+      details.append(prependIcon(element('dt', label), icon), element('dd', value));
+    });
+    ticket.append(prependIcon(element('header', invitation.place), 'pin'), details);
+
+    const message = [
+      `${invitation.sender}, uchrashuv taklifingizni mamnuniyat bilan qabul qildim!`,
+      '',
+      'UCHRASHUV TAFSILOTLARI',
+      `Joy: ${invitation.place}`,
+      `Kun: ${invitation.day}`,
+      `Vaqt: ${invitation.time}`,
+      '',
+      'Chiroyli bo‘lib tayyorlanaman. Ko‘rishguncha!'
+    ].join('\n');
+    const replyLabel = element('label', 'Instagramga yuboriladigan xabar', 'reply-label');
+    replyLabel.htmlFor = 'reply';
+    const reply = element('textarea', '', 'reply');
+    reply.id = 'reply';
+    reply.readOnly = true;
+    reply.value = message;
+
+    const instructions = element('p', 'Direct ochilgach, xabarni joylab yuboring.', 'note');
+    instructions.setAttribute('role', 'status');
+    const direct = prependIcon(element('a', 'Nusxalash va Direct’ni ochish', 'primary dm'), 'instagram');
+    direct.href = `https://ig.me/m/${invitation.instagram}`;
+    direct.target = '_blank';
+    direct.rel = 'noopener noreferrer';
+    direct.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message);
+        instructions.textContent = 'Xabar nusxalandi. Direct’ga joylab yuboring.';
+      } catch {
+        reply.focus();
+        reply.select();
+        instructions.textContent = 'Matnni belgiladim. Nusxalab, Instagram Direct’ga joylang.';
+      }
+    });
+
+    card.append(element('p', 'Ikki kishilik taklifnoma', 'kicker'), heading, ticket,
+      replyLabel, reply, instructions, direct,
+      button('Qaytadan ko‘rish', 'replay', () => { page = -1; render(true); }));
+  }
+  heading.tabIndex = -1;
+  app.replaceChildren(card);
+  if (focus) heading.focus({ preventScroll: true });
+}
+window.addEventListener('resize', () => {
+  app.querySelectorAll('.playful').forEach((option) => {
+    option.style.width = '';
+    option.style.transform = '';
+  });
+});
+render();
+</script>
+</body>
+</html>
