@@ -102,12 +102,11 @@ dt{color:#74475a}dd{margin:0;text-align:right;font-weight:650}
 <script>
 // Taklif tafsilotlarini shu yerda o‘zgartiring.
 const invitation = {
-  recipient: 'Rayxona',
-  sender: 'Muhammadyusuf',
-  instagram: 'begiimovv',
+  recipient: 'Gulm',
+  sender: 'Ozodbek',
   place: 'Mondi Cafe',
-  day: 'Yakshanba',
-  time: '18:00'
+  day: 'Dushanba',
+  time: '19:00'
 };
 const steps = [
   { title: `${invitation.day} kuni vaqting bormi?`, yes: 'Ha, vaqtim bor', no: ['Band bo‘lishim mumkin', 'Hali bilmayman'] },
@@ -269,7 +268,7 @@ function render(focus = false) {
     const instructions = element('p', 'Direct ochilgach, xabarni joylab yuboring.', 'note');
     instructions.setAttribute('role', 'status');
     const direct = prependIcon(element('a', 'Nusxalash va Direct’ni ochish', 'primary dm'), 'instagram');
-    direct.href = `https://ig.me/m/${invitation.instagram}`;
+    direct.href = `https://www.instagram.com/ozoddd17_/#direct`;
     direct.target = '_blank';
     direct.rel = 'noopener noreferrer';
     direct.addEventListener('click', async () => {
